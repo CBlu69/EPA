@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <title>Eskan Intelligence</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">E</div><div><b>ESKAN</b><small>INTELLIGENCE</small></div></div>
+    <div class="side-caption">مدیریت مهندسی پروژه</div>
+    <button class="nav active" data-view="dashboard"><span>▦</span> داشبورد</button>
+    <button class="nav" data-view="projects"><span>▤</span> پروژه‌ها</button>
+    <button class="nav" data-view="takeoff"><span>⌗</span> متره و برآورد</button>
+    <button class="nav" data-view="prices"><span>◇</span> بانک قیمت</button>
+    <button class="nav" data-view="reports"><span>▧</span> گزارش‌ها و خروجی</button>
+    <div class="sidebar-bottom"><span class="live-dot"></span> ذخیره‌سازی محلی فعال</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">PROJECT COST & QUANTITY INTELLIGENCE</div><h1 id="page-title">داشبورد مدیریتی</h1></div>
+      <div class="top-actions"><span class="local-pill">نسخه آزمایشی · آفلاین</span><button class="primary" id="new-project-top">＋ پروژه جدید</button></div>
+    </header>
+
+    <section class="view active" id="view-dashboard">
+      <div class="welcome-row"><div><h2 id="active-project-name">هنوز پروژه‌ای ایجاد نشده</h2><p id="active-project-meta">برای شروع، یک پروژه جدید تعریف کنید.</p></div><select id="project-switcher"><option value="">انتخاب پروژه</option></select></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>هزینه قطعی ثبت‌شده</span><strong id="stat-cost">۰</strong><small>بر اساس آیتم‌های دارای قیمت کامل</small></article>
+        <article class="stat-card"><span>مبلغ قرارداد</span><strong id="stat-contract">۰</strong><small>مبلغ ثبت‌شده در شناسنامه پروژه</small></article>
+        <article class="stat-card"><span>آیتم‌های متره</span><strong id="stat-items">۰</strong><small id="stat-items-sub">۰ آیتم تأییدشده</small></article>
+        <article class="stat-card"><span>آیتم‌های ناقص</span><strong id="stat-incomplete">۰</strong><small>نیازمند تکمیل اطلاعات یا قیمت</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><h3>ترکیب هزینه پروژه</h3><p>تفکیک هزینه آیتم‌های قیمت‌گذاری‌شده</p></div></div><div id="cost-breakdown" class="breakdown-empty">پس از ثبت مقادیر و قیمت‌ها، تحلیل هزینه نمایش داده می‌شود.</div></article>
+        <article class="panel"><div class="panel-head"><div><h3>وضعیت تکمیل اطلاعات</h3><p>وضعیت داده‌های قابل محاسبه</p></div></div><div class="progress-wrap"><div class="progress-track"><div id="completion-bar"></div></div><div class="progress-label"><b id="completion-value">۰٪</b><span>تکمیل آیتم‌ها</span></div></div><div class="mini-note" id="dashboard-warning">هیچ عددی بدون منبع معتبر وارد محاسبات نمی‌شود.</div></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h3>آخرین آیتم‌ها</h3><p>آخرین ردیف‌های ثبت‌شده در پروژه فعال</p></div><button class="ghost" data-goto="takeoff">مشاهده همه ←</button></div><div class="table-wrap"><table><thead><tr><th>کد</th><th>شرح آیتم</th><th>واحد</th><th>مقدار</th><th>مبلغ کل</th><th>وضعیت</th></tr></thead><tbody id="recent-items"><tr><td colspan="6" class="empty">هنوز آیتمی ثبت نشده است.</td></tr></tbody></table></div></article>
+    </section>
+
+    <section class="view" id="view-projects">
+      <div class="section-toolbar"><div><h2>مدیریت پروژه‌ها</h2><p>اطلاعات هر پروژه به‌صورت مستقل نگهداری می‌شود.</p></div><button class="primary" id="new-project">＋ ایجاد پروژه</button></div>
+      <div id="projects-list" class="projects-grid"></div>
+    </section>
+
+    <section class="view" id="view-takeoff">
+      <div class="section-toolbar"><div><h2>متره و برآورد آیتمی</h2><p>مقدار، فرمول، منبع و هزینه هر آیتم را مستقل ثبت کنید.</p></div><div class="toolbar-actions"><button class="secondary" id="blank-template">↓ فایل متره خام CSV</button><button class="primary" id="add-item">＋ افزودن آیتم</button></div></div>
+      <div class="filters"><input id="item-search" placeholder="جست‌وجو در کد یا شرح آیتم..."><select id="group-filter"><option value="">همه گروه‌ها</option></select><select id="status-filter"><option value="">همه وضعیت‌ها</option><option value="complete">کامل و تأییدشده</option><option value="incomplete">ناقص / نیازمند بررسی</option></select></div>
+      <div class="table-wrap panel"><table><thead><tr><th>ردیف</th><th>کد / شرح</th><th>گروه</th><th>واحد</th><th>مقدار</th><th>مصالح</th><th>دستمزد</th><th>ماشین‌آلات</th><th>مبلغ کل</th><th>سهم هزینه</th><th>وضعیت</th><th></th></tr></thead><tbody id="items-table"><tr><td colspan="12" class="empty">برای شروع، آیتم جدید اضافه کنید.</td></tr></tbody></table></div>
+      <div class="table-foot"><span id="items-count">۰ آیتم</span><b>جمع هزینه قطعی: <span id="takeoff-total">۰</span></b></div>
+    </section>
+
+    <section class="view" id="view-prices">
+      <div class="section-toolbar"><div><h2>بانک قیمت اختصاصی</h2><p>قیمت‌ها فقط از ورودی کاربر ثبت می‌شوند؛ هیچ نرخ پیش‌فرضی وجود ندارد.</p></div><button class="primary" id="add-price">＋ ثبت قیمت</button></div>
+      <div class="table-wrap panel"><table><thead><tr><th>نام کالا / خدمت</th><th>واحد</th><th>قیمت واحد</th><th>نوع هزینه</th><th>تاریخ ثبت</th><th>منبع / تأمین‌کننده</th><th></th></tr></thead><tbody id="prices-table"><tr><td colspan="7" class="empty">قیمتی ثبت نشده است.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-reports">
+      <div class="section-toolbar"><div><h2>گزارش‌ها و خروجی</h2><p>خروجی قابل ویرایش و قابل ردیابی از داده‌های ثبت‌شده پروژه.</p></div></div>
+      <div class="report-grid">
+        <article class="report-card"><div class="report-icon">⌗</div><h3>ریز‌متره و برآورد ترکیبی</h3><p>ابعاد، فرمول، مقدار، قیمت مصالح، دستمزد و مبلغ کل آیتم‌ها.</p><button class="secondary full" id="export-combined">خروجی CSV</button></article>
+        <article class="report-card"><div class="report-icon">▤</div><h3>گزارش مالی آیتمی</h3><p>تفکیک هزینه و سهم ریالی هر آیتم از هزینه قطعی.</p><button class="secondary full" id="export-financial">خروجی مالی CSV</button></article>
+        <article class="report-card"><div class="report-icon">▧</div><h3>گزارش آیتم‌های ناقص</h3><p>ردیف‌هایی که مقدار، واحد، منبع یا قیمت کافی ندارند.</p><button class="secondary full" id="export-incomplete">خروجی موارد ناقص</button></article>
+        <article class="report-card"><div class="report-icon">▥</div><h3>گزارش خلاصه پروژه</h3><p>خلاصه مبالغ، سهم هزینه گروه‌ها و وضعیت تکمیل اطلاعات.</p><button class="secondary full" id="print-report">چاپ / ذخیره PDF</button></article>
+      </div>
+      <div class="notice"><b>توجه:</b> خروجی CSV با Excel باز می‌شود. برای PDF از گزینه چاپ مرورگر و مقصد Save as PDF استفاده کنید. خروجی XLSX مستقیم در این نسخه فعال نشده است.</div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2 id="modal-title">فرم</h2><button class="icon-btn" id="modal-close">×</button></div><form id="modal-form"><div id="modal-fields" class="form-grid"></div><div class="modal-actions"><button type="button" class="secondary" id="modal-cancel">انصراف</button><button class="primary" type="submit">ذخیره اطلاعات</button></div></form></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>

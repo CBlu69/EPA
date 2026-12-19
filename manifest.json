@@ -1,0 +1,11 @@
+{
+  "name": "Eskan Intelligence",
+  "short_name": "Eskan",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#081426",
+  "theme_color": "#081426",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": []
+}
