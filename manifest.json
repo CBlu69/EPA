@@ -1,11 +1,1 @@
-{
-  "name": "Eskan Intelligence",
-  "short_name": "Eskan",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#081426",
-  "theme_color": "#081426",
-  "lang": "fa",
-  "dir": "rtl",
-  "icons": []
-}
+{"name":"ESKAN INTELLIGENCE","short_name":"ESKAN","lang":"fa","dir":"rtl","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#07101f","theme_color":"#07101f","icons":[{"src":"assets/logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
