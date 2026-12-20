@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="اسکان اینتلیجنس">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ESKAN INTELLIGENCE | تحلیل پروژه</title>
+<title>EPA | ESKAN PROJECTS ANALYSIS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -205,7 +205,7 @@ pre{background:var(--panel);border:1px solid var(--line2);border-radius:10px;pad
 <script>
 'use strict';
 /* =====================================================================
-   ESKAN INTELLIGENCE 
+ESKAN PROJECTs ANALYSIS
    ===================================================================== */
 
 /* =====================================================================
@@ -1566,7 +1566,7 @@ function commit(full,quiet){
 }
 function shell(){
  const opts=Object.values(DB.projects).map(p=>'<option value="'+p.id+'"'+(p.id===DB.cur?' selected':'')+'>'+esc(p.p.name||'پروژه بدون نام')+'</option>').join('');
- $('#app').innerHTML='<div class="shell"><div class="top"><div class="brand"><img class="logo" src="assets/logo.png" alt="" aria-hidden="true" onerror="this.onerror=null;this.src=\'assets/icon.png\'"><div><b>ESKAN INTELLIGENCE</b><span>سامانه تحلیل و توجیه اقتصادی پروژه‌های ساختمانی</span></div></div><div class="sp"></div><select id="proj">'+opts+'</select><button class="btn" data-act="newp">+ پروژه جدید</button><button class="btn" data-act="export">خروجی JSON</button><button class="btn" data-act="import">ورود JSON</button><button class="cst" id="cst" data-act="cloudsync" type="button"></button><button class="btn dng" data-act="delp">حذف پروژه</button></div><div class="steps" id="steps"></div><div class="layout"><main id="main"></main><aside id="side" class="side"></aside></div></div>'+'<dialog id="idlg"></dialog><input type="file" id="fi" multiple hidden accept=".pdf,.xlsx,.xls,.xlsm,.csv,.tsv,.png,.jpg,.jpeg,.dwg,.dxf,.txt"><input type="file" id="ji" hidden accept=".json">';
+ $('#app').innerHTML='<div class="shell"><div class="top"><div class="brand"><img class="logo" src="assets/logo.png" alt="" aria-hidden="true" onerror="this.onerror=null;this.src=\'assets/icon.png\'"><div><b>ESKAN PROJECTS ANALYSIS</b><span>سامانه تحلیل و توجیه اقتصادی پروژه‌های ساختمانی</span></div></div><div class="sp"></div><select id="proj">'+opts+'</select><button class="btn" data-act="newp">+ پروژه جدید</button><button class="btn" data-act="export">خروجی JSON</button><button class="btn" data-act="import">ورود JSON</button><button class="cst" id="cst" data-act="cloudsync" type="button"></button><button class="btn dng" data-act="delp">حذف پروژه</button></div><div class="steps" id="steps"></div><div class="layout"><main id="main"></main><aside id="side" class="side"></aside></div></div>'+'<dialog id="idlg"></dialog><input type="file" id="fi" multiple hidden accept=".pdf,.xlsx,.xls,.xlsm,.csv,.tsv,.png,.jpg,.jpeg,.dwg,.dxf,.txt"><input type="file" id="ji" hidden accept=".json">';
  $('#proj').onchange=e=>{DB.cur=e.target.value;S=DB.projects[DB.cur];shell();commit(true,true)};
  $('#fi').onchange=e=>{addFiles(Array.from(e.target.files));e.target.value=''};
  $('#ji').onchange=e=>importJSON(e.target.files[0]);
